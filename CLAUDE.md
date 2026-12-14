@@ -15,24 +15,21 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ### Setup
 ```bash
-# Install dependencies
+# Install dependencies, including the dev tools
 composer install
-
-# Install PHAR tools via Phive (runs automatically post-install)
-phive install --force-accept-unsigned --trust-gpg-keys C00543248C87FB13,4AA394086372C20A,CF1A108D0E7AE720,51C67305FFC2E5C0,E82B2FB314E9906E
 ```
 
 ### Testing
 ```bash
 # Run all tests with coverage
 composer test
-./tools/phpunit.phar -c phpunit.xml --coverage-text
+./vendor/bin/phpunit -c phpunit.xml --coverage-text
 
 # Run specific test file
-./tools/phpunit.phar test/Service/FormDefinitionLoaderTest.php
+./vendor/bin/phpunit test/Service/FormDefinitionLoaderTest.php
 
 # Run specific test method
-./tools/phpunit.phar --filter testMethodName test/Path/To/TestFile.php
+./vendor/bin/phpunit --filter testMethodName test/Path/To/TestFile.php
 
 # Mutation testing (8 threads, covered code only)
 composer test:infection
@@ -53,7 +50,7 @@ composer analyse:compatibilitycheck  # PHP compatibility check
 # Fix code style issues
 composer cs-fix
 ./vendor/bin/phpcbf
-./tools/php-cs-fixer fix
+./vendor/bin/php-cs-fixer fix
 
 # Generate PHPStan report (XML)
 composer report:phpstan
@@ -329,13 +326,12 @@ Atoolo\Form\Service\JsonSchemaValidator\FormatConstraint\PhoneConstraint:
 - `config/routes.yaml` - API route definitions
 - `config/rate_limiter.yaml` - Rate limiter configuration
 
-## Tools (Managed via Phive)
+## Tools (Managed via Composer)
 
-PHAR tools are symlinked in `tools/` directory:
-- `tools/phpunit.phar` - PHPUnit test runner (included directly)
-- `tools/phpstan` → `~/.phive/phars/phpstan-*.phar`
-- `tools/php-cs-fixer` → `~/.phive/phars/php-cs-fixer-*.phar`
-- `tools/phplint` → `~/.phive/phars/overtrue/phplint-*.phar`
-- `tools/composer-normalize` → `~/.phive/phars/composer-normalize-*.phar`
-
-All tools are version-locked and installed via Phive (PHP Version Manager) for reproducible builds.
+The dev tools are Composer dev dependencies and live in `vendor/bin/`:
+- `vendor/bin/phpunit` - PHPUnit test runner
+- `vendor/bin/phpstan` - static analysis
+- `vendor/bin/php-cs-fixer` - code style
+- `vendor/bin/phplint` - syntax linting
+- `vendor/bin/infection` - mutation testing
+- `composer normalize` - composer.json normalization (ergebnis/composer-normalize plugin)
